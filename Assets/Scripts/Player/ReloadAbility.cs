@@ -19,7 +19,6 @@ public class ReloadAbility : BaseAbility
 
     public override void EnterAbility()
     {
-        currentWeapon = player.currentWeaponPrefab.GetComponent<Weapon>();
         linkedPhysicsControl.ResetVelocity();
     }
 
@@ -36,6 +35,7 @@ public class ReloadAbility : BaseAbility
 
     private void TryToReload(InputAction.CallbackContext value)
     {
+        currentWeapon = player.currentWeaponPrefab.GetComponent<Weapon>();
         if(!isPermitted || currentWeapon == null)
             return;
         if(player.stateMachine.currentState == PlayerStates.State.Knockback

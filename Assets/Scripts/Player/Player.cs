@@ -84,6 +84,17 @@ public class Player : MonoBehaviour
         FacingRight = !FacingRight;
     }
 
+    public  void SetWeaponPosition()
+    {
+        if(stateMachine.currentState == PlayerStates.State.Crouch)
+            SetCrouchShootPosition();
+        else if(stateMachine.currentState == PlayerStates.State.Idle)
+            SetStandShootPosition();
+        else if(stateMachine.currentState == PlayerStates.State.ShootUp)
+            SetShootUpShootPosition();
+        return;
+    }
+
     public void SetCrouchShootPosition()
     {
         if(currentWeaponType == ItemTypes.PrimaryWeapon)

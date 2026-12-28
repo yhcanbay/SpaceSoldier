@@ -35,11 +35,10 @@ public class ShootUpAbility : BaseAbility
 
     public override void EnterAbility()
     {
-        currentWeapon = player.currentWeaponPrefab.GetComponent<Weapon>();
         player.SetShootUpShootPosition();
 
     }
- 
+
     public override void ExitAbility()
     {
         shootUpActivated = false;
@@ -60,6 +59,7 @@ public class ShootUpAbility : BaseAbility
 
     private void TryShootUp(InputAction.CallbackContext context)
     {
+        currentWeapon = player.currentWeaponPrefab.GetComponent<Weapon>();
         if(!isPermitted || currentWeapon == null)
             return;
         if(linkedStateMachine.currentState == PlayerStates.State.Ladders

@@ -64,7 +64,45 @@ public class Shooting : MonoBehaviour
 
     private void TryToChangeWeapon(InputAction.CallbackContext context)
     {
+        if(currentWeapon == null 
+            || player.stateMachine.currentState == PlayerStates.State.Dash
+            || player.stateMachine.currentState == PlayerStates.State.Knockback
+            || player.stateMachine.currentState == PlayerStates.State.WallSlide
+            || player.stateMachine.currentState == PlayerStates.State.Jump
+            || player.stateMachine.currentState == PlayerStates.State.WallJump
+            || player.stateMachine.currentState == PlayerStates.State.Ladders
+        )
+            return;
+        if(currentWeapon.isReloading)
+            return;
         
+        if(currentWeaponType == ItemTypes.PrimaryWeapon)
+        {
+            if(player.secondaryWeaponPrefab != null)
+            {
+                player.primaryWeaponPrefab.SetActive(false);
+                player.secondaryWeaponPrefab.SetActive(true);
+                player.currentWeaponPrefab = player.secondaryWeaponPrefab;
+                currentWeapon = player.currentWeaponPrefab.GetComponent<Weapon>();
+                player.currentWeaponType = ItemTypes.SecondaryWeapon;
+                currentWeaponType = ItemTypes.SecondaryWeapon;
+                player.anim.SetLayerWeight(1,1);
+            }
+        }else if(currentWeaponType == ItemTypes.SecondaryWeapon)
+        {
+            if(player.primaryWeaponPrefab != null)
+            {
+                player.primaryWeaponPrefab.SetActive(true);
+                player.secondaryWeaponPrefab.SetActive(false);
+                player.currentWeaponPrefab = player.primaryWeaponPrefab;
+                currentWeapon = player.currentWeaponPrefab.GetComponent<Weapon>();
+                player.currentWeaponType = ItemTypes.PrimaryWeapon;
+                currentWeaponType = ItemTypes.PrimaryWeapon;
+                player.anim.SetLayerWeight(1,0);
+            }
+        }
+        player.SetWeaponPosition();
+        OnUpdateAllInfo?.Invoke(currentWeapon.weaponIconSprite,currentWeapon.currentAmmo,currentWeapon.maxAmmo,currentWeapon.storageAmmo);
     }
 
     private void TryToShoot(InputAction.CallbackContext context)

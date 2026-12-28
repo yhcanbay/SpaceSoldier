@@ -4459,7 +4459,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4.5416665
+  orthographic size: 3.9609375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -4484,7 +4484,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.544812, y: -1.2140012, z: -10}
+  m_LocalPosition: {x: -3.570592, y: -1.2140012, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12493,6 +12493,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3296020359849966279, guid: ff857c7ed9980d145a79fea04acf2afe, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1174156757, guid: 117023b5fba347f49b19d583da4548c2, type: 3}
     - target: {fileID: 3840434688508192270, guid: ff857c7ed9980d145a79fea04acf2afe, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -12505,10 +12509,18 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 519420031}
+    - target: {fileID: 5171024577710187099, guid: ff857c7ed9980d145a79fea04acf2afe, type: 3}
+      propertyPath: weaponIconSprite
+      value: 
+      objectReference: {fileID: -1849168584006432866, guid: cd9bd520f0834184995cb8aca8f626be, type: 3}
     - target: {fileID: 5511653205919492349, guid: ff857c7ed9980d145a79fea04acf2afe, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5676623075715930895, guid: ff857c7ed9980d145a79fea04acf2afe, type: 3}
+      propertyPath: changeWeaponActionRef
+      value: 
+      objectReference: {fileID: 1851036593258300824, guid: 035e7b166350d464da1d9bdcfc5312ea, type: 3}
     - target: {fileID: 6549111480543274176, guid: ff857c7ed9980d145a79fea04acf2afe, type: 3}
       propertyPath: m_IsActive
       value: 1
